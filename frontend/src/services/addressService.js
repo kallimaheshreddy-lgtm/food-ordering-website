@@ -1,0 +1,9 @@
+import api from './api';
+
+export const addressService = {
+  list: () => api.get('/addresses').then((r) => r.data.data),
+  create: (payload) => api.post('/addresses', payload).then((r) => r.data),
+  update: (id, payload) => api.put(`/addresses/${id}`, payload).then((r) => r.data),
+  setDefault: (id) => api.patch(`/addresses/${id}/default`).then((r) => r.data),
+  remove: (id) => api.delete(`/addresses/${id}`).then((r) => r.data),
+};
